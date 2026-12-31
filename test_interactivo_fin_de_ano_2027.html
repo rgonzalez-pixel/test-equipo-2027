@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b3f">
+  <title>¿Qué tipo de compañero/a sos? | Edición 2027</title>
+  <style>
+    :root {
+      --navy: #102b3f;
+      --blue: #174c66;
+      --green: #16845b;
+      --gold: #f4c76b;
+      --paper: #ffffff;
+      --ink: #1d2935;
+      --muted: #667585;
+      --line: #e4eaf0;
+      --soft: #f3f7f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 22px 14px 38px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top, #24546a 0, var(--navy) 52%, #0a1e2d 100%);
+    }
+    .wrap { width: 100%; max-width: 620px; margin: 0 auto; }
+    .card {
+      background: var(--paper); border-radius: 24px; overflow: hidden;
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    .hero {
+      padding: 34px 24px 28px; text-align: center; color: white;
+      background: linear-gradient(135deg, #12364d, #176b62);
+      position: relative;
+    }
+    .hero:before, .hero:after {
+      content: "✦"; position: absolute; color: var(--gold); opacity: .8; font-size: 26px;
+    }
+    .hero:before { top: 20px; left: 24px; }
+    .hero:after { right: 24px; bottom: 18px; }
+    .eyebrow {
+      display: inline-block; padding: 6px 12px; border-radius: 99px;
+      background: rgba(255,255,255,.14); font-size: 12px; letter-spacing: .08em;
+      text-transform: uppercase; font-weight: 800;
+    }
+    h1 { font-size: clamp(27px, 7vw, 39px); line-height: 1.08; margin: 18px 0 8px; }
+    .subtitle { margin: 0; color: #e2f0ef; font-size: 15px; }
+    .content { padding: 24px; }
+    .intro { text-align: center; }
+    .intro p { line-height: 1.55; color: var(--muted); }
+    .rules {
+      background: var(--soft); border-radius: 15px; padding: 15px 18px;
+      text-align: left; margin: 18px 0 22px; font-size: 14px; line-height: 1.65;
+    }
+    .btn {
+      border: 0; border-radius: 13px; padding: 14px 18px; font: inherit;
+      font-weight: 750; cursor: pointer; transition: transform .08s, opacity .2s;
+      min-height: 48px;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn:disabled { opacity: .42; cursor: not-allowed; }
+    .primary { background: var(--green); color: white; width: 100%; }
+    .secondary { background: #edf2f5; color: var(--navy); }
+    .progress-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); font-weight: 700; }
+    .progress { height: 8px; background: #e9eef1; border-radius: 99px; overflow: hidden; margin: 10px 0 24px; }
+    .progress > div { height: 100%; width: 0; background: var(--green); transition: width .25s; border-radius: inherit; }
+    .question { font-size: 21px; line-height: 1.3; margin: 0 0 18px; }
+    .options { display: grid; gap: 11px; }
+    .option {
+      display: flex; align-items: flex-start; gap: 12px; padding: 14px;
+      border: 1.5px solid var(--line); border-radius: 14px; cursor: pointer;
+      line-height: 1.4; background: white; transition: border-color .15s, background .15s;
+    }
+    .option.selected { border-color: var(--green); background: #edf8f2; }
+    .letter {
+      flex: 0 0 29px; height: 29px; border-radius: 9px; display: grid; place-items: center;
+      background: #edf2f5; color: var(--navy); font-weight: 800; font-size: 13px;
+    }
+    .selected .letter { background: var(--green); color: white; }
+    .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; }
+    .nav .btn { flex: 1; }
+    .hint { text-align: center; color: var(--muted); font-size: 12px; margin: 14px 0 0; }
+    .result { text-align: center; }
+    .result-emoji { font-size: 54px; margin: 8px 0; }
+    .result h2 { color: var(--green); font-size: 25px; line-height: 1.15; margin: 8px 0 14px; }
+    .result-desc { line-height: 1.6; color: #465563; }
+    .superpower { margin: 18px 0; padding: 14px; background: #edf8f2; border-radius: 13px; font-weight: 750; color: #176044; }
+    .score-title { text-align: left; font-size: 13px; color: var(--muted); margin: 22px 0 10px; }
+    .score-row { text-align: left; margin: 10px 0; }
+    .score-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+    .bar { height: 8px; background: #e9eef1; border-radius: 99px; overflow: hidden; }
+    .bar span { display: block; height: 100%; background: #8ca0ae; border-radius: inherit; }
+    .bar span.winner { background: var(--green); }
+    .final-note { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); line-height: 1.55; }
+    .actions { display: grid; gap: 10px; margin-top: 20px; }
+    .small { font-size: 11px; color: var(--muted); line-height: 1.5; margin-top: 18px; }
+    .hidden { display: none !important; }
+    footer { text-align: center; color: #d3e0e7; font-size: 12px; margin: 17px 0 0; }
+    @media (max-width: 380px) {
+      .content { padding: 19px; }
+      .hero { padding: 30px 18px 25px; }
+      .question { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <header class="hero">
+        <span class="eyebrow">Edición especial · 2027</span>
+        <h1>🎉 ¿QUÉ TIPO DE COMPAÑERO/A SOS?</h1>
+        <p class="subtitle">Sobrevivimos al 2026</p>
+      </header>
+
+      <div class="content">
+        <section id="start" class="intro">
+          <h2>¡Llegó la hora de descubrirlo! 😂</h2>
+          <p>Un test laboral científicamente poco serio, pero posiblemente bastante acertado.</p>
+          <div class="rules">
+            <strong>¿Cómo se juega?</strong><br>
+            1. Elegí una respuesta por pregunta.<br>
+            2. Completá las 8 preguntas.<br>
+            3. Descubrí tu personalidad laboral.<br>
+            4. Compartí tu resultado en el grupo de WhatsApp.
+          </div>
+          <button class="btn primary" id="startBtn">¡Empezar el test! 🚀</button>
+        </section>
+
+        <section id="quiz" class="hidden" aria-live="polite">
+          <div class="progress-row">
+            <span id="questionCount">Pregunta 1 de 8</span>
+            <span id="percent">0% completado</span>
+          </div>
+          <div class="progress"><div id="progressFill"></div></div>
+          <h2 class="question" id="questionText"></h2>
+          <div class="options" id="options"></div>
+          <div class="nav">
+            <button class="btn secondary" id="backBtn">← Anterior</button>
+            <button class="btn primary" id="nextBtn" disabled>Siguiente →</button>
+          </div>
+          <p class="hint">Podés volver atrás y cambiar tus respuestas.</p>
+        </section>
+
+        <section id="result" class="result hidden" aria-live="polite">
+          <p style="margin:0;color:#667585;font-weight:800;letter-spacing:.08em;font-size:12px">🥁 TU RESULTADO ES...</p>
+          <div class="result-emoji" id="resultEmoji"></div>
+          <h2 id="resultName"></h2>
+          <p class="result-desc" id="resultDescription"></p>
+          <div class="superpower" id="superpower"></div>
+          <p class="score-title">Así se distribuyeron tus respuestas:</p>
+          <div id="scoreBars"></div>
+          <div class="final-note">
+            <h3>🥂 ¡FELIZ 2027!</h3>
+            <p>Que el nuevo año nos encuentre con más salud, más dinero, más compañerismo, menos estrés y muchas más razones para brindar. ❤️</p>
+            <strong>¡Feliz año, equipo!</strong>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="shareBtn">Compartir mi resultado por WhatsApp 📲</button>
+            <button class="btn secondary" id="copyBtn">Copiar resultado</button>
+            <button class="btn secondary" id="restartBtn">↻ Volver a jugar</button>
+          </div>
+          <p class="small">PD: Los resultados no tienen validez científica, pero pueden generar sospechas bastante fundadas. 😂</p>
+        </section>
+      </div>
+    </section>
+    <footer>Un juego para compartir, reírnos y despedir el año en equipo. ❤️</footer>
+  </main>
+
+<script>
+const questions = [
+  { q: "Cuando suena el teléfono y te dicen «¿tenés un minuto?», vos...", a: [
+    "Ya sé que ese minuto va a durar una hora.",
+    "Contesto con entusiasmo, aunque por dentro estoy de vacaciones.",
+    "Pregunto: ¿es urgente o puede esperar al lunes?",
+    "Dejo que suene y aplico gestión de riesgos."
+  ]},
+  { q: "Cuando aparece un problema inesperado en planta...", a: [
+    "Respiro profundo y activo el protocolo.",
+    "Primero pregunto quién fue.",
+    "Digo: «Esto ya lo habíamos hablado».",
+    "Me pongo en modo bombero, aunque no sea mi función."
+  ]},
+  { q: "¿Cuál fue tu frase más repetida durante el año?", a: [
+    "Por favor, mandame evidencia.",
+    "¿Quién autorizó esto?",
+    "Ya lo estoy viendo.",
+    "¡No puede ser!"
+  ]},
+  { q: "Si el 2026 fuera un procedimiento, ¿cómo estaría?", a: [
+    "Aprobado, pero con observaciones.",
+    "En revisión desde marzo.",
+    "Desactualizado y con demasiadas versiones.",
+    "No controlado, pero increíblemente sobrevivimos."
+  ]},
+  { q: "Cuando alguien dice «es un trabajito de cinco minutos»...", a: [
+    "Pido AST, IPCR y permiso de trabajo.",
+    "Me río porque ya conozco el final.",
+    "Pregunto si incluye horas extras.",
+    "Me voy preparando para quedarme hasta tarde."
+  ]},
+  { q: "Si te regalaran algo para el 2027, elegirías...", a: [
+    "Un año sin incidentes ni desvíos.",
+    "Un celular que no reciba mensajes laborales fuera de horario.",
+    "Un compañero que haga su parte sin que se lo recuerden.",
+    "Un mes entero de vacaciones y cero reuniones."
+  ]},
+  { q: "¿Cómo describirías al equipo después de este año?", a: [
+    "Un equipo de alto rendimiento.",
+    "Una familia disfuncional, pero funcional.",
+    "Un grupo de supervivientes profesionales.",
+    "Una mezcla de talento, paciencia y café."
+  ]},
+  { q: "Si pudieras pedir un deseo laboral para el 2027...", a: [
+    "Más planificación y menos improvisación.",
+    "Más reconocimiento y menos urgencias.",
+    "Más presupuesto y menos excusas.",
+    "Que todo salga bien y que nadie me llame el domingo."
+  ]}
+];
+
+const results = [
+  {
+    name: "EL/LA PROFESIONAL IMPERTURBABLE 🧠",
+    emoji: "🧠",
+    description: "Tenés todo bajo control. O al menos eso hacés creer. Encontrás soluciones antes de que los demás terminen de explicar el problema. Sos planificación, prevención y gestión. Tu lema: «Lo importante es prevenir».",
+    power: "Tu superpoder: anticiparte a los problemas."
+  },
+  {
+    name: "EL/LA SUPERVIVIENTE DEL AÑO 😂",
+    emoji: "😂",
+    description: "Pasaste por todas: urgencias, cambios, reuniones y sorpresas. Ya nada te asusta. Tenés una capacidad de adaptación admirable y un humor que te mantiene en pie. Tu lema: «Mientras no sea otro problema, todo bien».",
+    power: "Tu superpoder: sobrevivir a cualquier imprevisto."
+  },
+  {
+    name: "EL/LA REALISTA SIN FILTRO 🎯",
+    emoji: "🎯",
+    description: "Decís lo que todos piensan, pero pocos se animan a decir. Tenés sentido práctico, memoria para las promesas y poca tolerancia a las vueltas. Tu lema: «Hablemos con hechos».",
+    power: "Tu superpoder: llamar a las cosas por su nombre."
+  },
+  {
+    name: "EL/LA TODOTERRENO 🔥",
+    emoji: "🔥",
+    description: "Siempre estás, siempre resolvés y siempre terminás haciendo algo más de lo que te correspondía. Sos esa persona a la que todos recurren. Tu lema: «Yo me encargo».",
+    power: "Tu superpoder: resolver hasta lo imposible."
+  }
+];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+const $ = id => document.getElementById(id);
+
+function show(section) {
+  ["start", "quiz", "result"].forEach(id => $(id).classList.toggle("hidden", id !== section));
+}
+function renderQuestion() {
+  const q = questions[current];
+  $("questionCount").textContent = `Pregunta ${current + 1} de ${questions.length}`;
+  $("percent").textContent = `${Math.round((current + 1) / questions.length * 100)}%`;
+  $("progressFill").style.width = `${(current + 1) / questions.length * 100}%`;
+  $("questionText").textContent = q.q;
+  $("options").innerHTML = "";
+  q.a.forEach((answer, index) => {
+    const label = document.createElement("button");
+    label.type = "button";
+    label.className = "option" + (answers[current] === index ? " selected" : "");
+    label.setAttribute("aria-pressed", answers[current] === index ? "true" : "false");
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = "ABCD"[index];
+    const text = document.createElement("span");
+    text.textContent = answer;
+    label.append(letter, text);
+    label.addEventListener("click", () => {
+      answers[current] = index;
+      renderQuestion();
+    });
+    $("options").appendChild(label);
+  });
+  $("backBtn").disabled = current === 0;
+  $("nextBtn").disabled = answers[current] === null;
+  $("nextBtn").textContent = current === questions.length - 1 ? "Ver mi resultado ✨" : "Siguiente →";
+}
+function getWinner() {
+  const counts = [0,0,0,0];
+  answers.forEach(answer => counts[answer]++);
+  const max = Math.max(...counts);
+  return { counts, winner: counts.indexOf(max) };
+}
+function resultMessage() {
+  const { counts, winner } = getWinner();
+  const result = results[winner];
+  return `🎉 MI RESULTADO: ¿QUÉ TIPO DE COMPAÑERO/A SOS?\n\n${result.emoji} ${result.name}\n${result.description}\n\n${result.power}\n\n¡Feliz 2027, equipo! ❤️🥂`;
+}
+function showResult() {
+  const { counts, winner } = getWinner();
+  const result = results[winner];
+  $("resultEmoji").textContent = result.emoji;
+  $("resultName").textContent = result.name;
+  $("resultDescription").textContent = result.description;
+  $("superpower").textContent = result.power;
+  $("scoreBars").innerHTML = "";
+  counts.forEach((count, index) => {
+    const row = document.createElement("div");
+    row.className = "score-row";
+    const label = document.createElement("div");
+    label.className = "score-label";
+    const name = document.createElement("strong");
+    name.textContent = "ABCD"[index] + " · " + results[index].name.replace(/ 🧠| 😂| 🎯| 🔥/g, "");
+    const number = document.createElement("span");
+    number.textContent = `${count} de 8`;
+    label.append(name, number);
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const fill = document.createElement("span");
+    fill.style.width = `${count / 8 * 100}%`;
+    if (index === winner) fill.className = "winner";
+    bar.appendChild(fill);
+    row.append(label, bar);
+    $("scoreBars").appendChild(row);
+  });
+  show("result");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("startBtn").addEventListener("click", () => { current = 0; show("quiz"); renderQuestion(); });
+$("backBtn").addEventListener("click", () => { if (current > 0) { current--; renderQuestion(); } });
+$("nextBtn").addEventListener("click", () => {
+  if (answers[current] === null) return;
+  if (current < questions.length - 1) { current++; renderQuestion(); }
+  else showResult();
+});
+$("restartBtn").addEventListener("click", () => {
+  current = 0; answers = Array(questions.length).fill(null); show("start"); window.scrollTo({top:0,behavior:"smooth"});
+});
+$("copyBtn").addEventListener("click", async () => {
+  const text = resultMessage();
+  try {
+    await navigator.clipboard.writeText(text);
+    $("copyBtn").textContent = "¡Resultado copiado! ✓";
+    setTimeout(() => $("copyBtn").textContent = "Copiar resultado", 2200);
+  } catch {
+    window.prompt("Copiá tu resultado:", text);
+  }
+});
+$("shareBtn").addEventListener("click", async () => {
+  const text = resultMessage();
+  if (navigator.share) {
+    try { await navigator.share({ title: "Mi resultado del test 2027", text }); }
+    catch (error) { if (error.name !== "AbortError") window.location.href = "https://wa.me/?text=" + encodeURIComponent(text); }
+  } else {
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+  }
+});
+</script>
+</body>
+</html>
